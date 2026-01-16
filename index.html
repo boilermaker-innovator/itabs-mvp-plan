@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>iTabs MVP Plan - Reference Guide</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --brand-primary: #f59e0b;
+            --brand-secondary: #d97706;
+            --brand-accent: #10b981;
+            --bg-dark: #0f172a;
+            --bg-card: #1e293b;
+            --bg-hover: #334155;
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --border: #334155;
+            --success: #10b981;
+        }
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-dark);
+            color: var(--text-primary);
+            min-height: 100vh;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        
+        .container { max-width: 800px; margin: 0 auto; }
+        
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 30px;
+        }
+        
+        h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, var(--brand-primary), var(--brand-secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .subtitle { color: var(--text-secondary); font-size: 1.1rem; }
+        
+        .core-box {
+            background: linear-gradient(135deg, rgba(245, 158, 11, 0.1), rgba(217, 119, 6, 0.1));
+            border: 2px solid var(--brand-primary);
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .core-box h2 {
+            color: var(--brand-primary);
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .core-box p {
+            color: var(--text-primary);
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+        
+        .itab-section {
+            background: var(--bg-card);
+            border-radius: 12px;
+            margin-bottom: 16px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+        }
+        
+        .itab-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .itab-header:hover { background: var(--bg-hover); }
+        
+        .itab-title { display: flex; align-items: center; gap: 15px; }
+        
+        .itab-number {
+            width: 36px; height: 36px;
+            background: linear-gradient(135deg, var(--brand-primary), var(--brand-secondary));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--bg-dark);
+        }
+        
+        .itab-name { font-size: 1.1rem; font-weight: 600; }
+        
+        .itab-badge {
+            font-size: 0.7rem;
+            padding: 4px 10px;
+            border-radius: 20px;
+            background: var(--bg-hover);
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .i-button {
+            width: 32px; height: 32px;
+            background: linear-gradient(135deg, var(--brand-primary), var(--brand-secondary));
+            border: none;
+            border-radius: 8px;
+            color: var(--bg-dark);
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: serif;
+            font-style: italic;
+        }
+        .i-button:hover { transform: scale(1.1); }
+        .i-button.active { background: var(--success); color: white; }
+        
+        .itab-content {
+            display: none;
+            padding: 0 20px 20px;
+            border-top: 1px solid var(--border);
+        }
+        .itab-content.show { display: block; }
+        
+        .tabs {
+            display: flex;
+            gap: 8px;
+            padding: 15px 0;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+        .tab {
+            padding: 8px 16px;
+            background: var(--bg-hover);
+            border: none;
+            border-radius: 8px;
+            color: var(--text-secondary);
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+        .tab:hover { color: var(--text-primary); }
+        .tab.active { background: linear-gradient(135deg, var(--brand-primary), var(--brand-secondary)); color: var(--bg-dark); }
+        
+        .tab-panel { display: none; }
+        .tab-panel.show { display: block; }
+        .tab-panel h3 { font-size: 1.1rem; margin-bottom: 15px; color: var(--brand-primary); }
+        .tab-panel p { color: var(--text-secondary); margin-bottom: 15px; }
+        .tab-panel ul, .tab-panel ol { margin-left: 20px; color: var(--text-secondary); }
+        .tab-panel li { margin-bottom: 10px; }
+        .tab-panel li strong { color: var(--text-primary); }
+        
+        .key-point {
+            background: var(--bg-dark);
+            border-left: 4px solid var(--brand-accent);
+            padding: 15px 20px;
+            margin: 15px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        .key-point .label {
+            color: var(--brand-accent);
+            font-weight: 600;
+            font-size: 0.85rem;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+        }
+        .key-point p { color: var(--text-primary); margin-bottom: 0; }
+        
+        .status-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--border);
+        }
+        .status-item:last-child { border-bottom: none; }
+        .status-icon {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+        }
+        .status-done { background: var(--success); color: white; }
+        .status-next { background: var(--brand-primary); color: var(--bg-dark); }
+        .status-later { background: var(--bg-hover); color: var(--text-secondary); }
+        
+        .flow-diagram {
+            background: var(--bg-dark);
+            border-radius: 8px;
+            padding: 20px;
+            margin: 15px 0;
+            text-align: center;
+        }
+        .flow-step {
+            display: inline-block;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            padding: 10px 16px;
+            border-radius: 8px;
+            margin: 5px;
+            font-size: 0.9rem;
+        }
+        .flow-arrow {
+            color: var(--brand-primary);
+            margin: 0 5px;
+        }
+        
+        .not-list {
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid #ef4444;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 15px 0;
+        }
+        .not-list h4 { color: #ef4444; margin-bottom: 10px; }
+        .not-list li { color: var(--text-secondary); }
+        
+        .yes-list {
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid var(--success);
+            border-radius: 8px;
+            padding: 15px;
+            margin: 15px 0;
+        }
+        .yes-list h4 { color: var(--success); margin-bottom: 10px; }
+        .yes-list li { color: var(--text-secondary); }
+        
+        footer {
+            text-align: center;
+            padding: 30px 20px;
+            border-top: 1px solid var(--border);
+            margin-top: 30px;
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>iTabs MVP Plan</h1>
+            <p class="subtitle">Reference guide so we don't get lost</p>
+        </header>
+        
+        <div class="core-box">
+            <h2>🎯 Core Purpose</h2>
+            <p>People can learn easier and act.</p>
+        </div>
+        
+        <!-- Section 1: What iTabs Is -->
+        <div class="itab-section">
+            <div class="itab-header" onclick="toggleSection(this)">
+                <div class="itab-title">
+                    <span class="itab-number">1</span>
+                    <span class="itab-name">What iTabs Is</span>
+                    <span class="itab-badge">Clarity</span>
+                </div>
+                <button class="i-button">i</button>
+            </div>
+            <div class="itab-content">
+                <div class="tabs">
+                    <button class="tab active" onclick="showTab(this, 'is-1')">It Is</button>
+                    <button class="tab" onclick="showTab(this, 'not-1')">It's Not</button>
+                    <button class="tab" onclick="showTab(this, 'test-1')">The Test</button>
+                </div>
+                <div class="tab-panel show" id="is-1">
+                    <h3>iTabs Is...</h3>
+                    <div class="yes-list">
+                        <h4>✅ YES</h4>
+                        <ul>
+                            <li><strong>An organiser</strong> - Takes messy info, makes it structured</li>
+                            <li><strong>Action-focused</strong> - Everything leads to DOING something</li>
+                            <li><strong>A general tool</strong> - Works for any content, any domain</li>
+                            <li><strong>30-second findable</strong> - Open it, find what you need, act</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="tab-panel" id="not-1">
+                    <h3>iTabs Is NOT...</h3>
+                    <div class="not-list">
+                        <h4>❌ NOT</h4>
+                        <ul>
+                            <li>A consulting tool (we're not consultants)</li>
+                            <li>A GoFundMe tool (that was just first test)</li>
+                            <li>A note-taking app (not for storage)</li>
+                            <li>A video summariser (videos serve the action)</li>
+                            <li>Specialised for any vertical</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="tab-panel" id="test-1">
+                    <h3>The Test</h3>
+                    <div class="key-point">
+                        <div class="label">Ask This</div>
+                        <p>"If someone opens this in 6 months, can they take action within 30 seconds?"</p>
+                    </div>
+                    <p>If yes → it's an iTabs.</p>
+                    <p>If no → cut more, simplify more, focus on action.</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Section 2: How It Works -->
+        <div class="itab-section">
+            <div class="itab-header" onclick="toggleSection(this)">
+                <div class="itab-title">
+                    <span class="itab-number">2</span>
+                    <span class="itab-name">How It Works</span>
+                    <span class="itab-badge">Flow</span>
+                </div>
+                <button class="i-button">i</button>
+            </div>
+            <div class="itab-content">
+                <div class="tabs">
+                    <button class="tab active" onclick="showTab(this, 'flow-2')">The Flow</button>
+                    <button class="tab" onclick="showTab(this, 'ai-2')">AI's Job</button>
+                    <button class="tab" onclick="showTab(this, 'output-2')">The Output</button>
+                </div>
+                <div class="tab-panel show" id="flow-2">
+                    <h3>User Flow</h3>
+                    <div class="flow-diagram">
+                        <span class="flow-step">Paste messy content</span>
+                        <span class="flow-arrow">→</span>
+                        <span class="flow-step">Add API key</span>
+                        <span class="flow-arrow">→</span>
+                        <span class="flow-step">AI asks questions</span>
+                        <span class="flow-arrow">→</span>
+                        <span class="flow-step">AI fills form</span>
+                        <span class="flow-arrow">→</span>
+                        <span class="flow-step">User tweaks</span>
+                        <span class="flow-arrow">→</span>
+                        <span class="flow-step">Download iTabs</span>
+                    </div>
+                    <div class="key-point">
+                        <div class="label">Key Insight</div>
+                        <p>The AI conversation IS the form. User doesn't fill fields - AI extracts and asks clarifying questions.</p>
+                    </div>
+                </div>
+                <div class="tab-panel" id="ai-2">
+                    <h3>What AI Does</h3>
+                    <ol>
+                        <li><strong>Reads</strong> - Takes in messy content (transcript, notes, whatever)</li>
+                        <li><strong>Asks</strong> - "Who is this for? What should they DO with this?"</li>
+                        <li><strong>Extracts</strong> - Pulls out key concepts, steps, actions</li>
+                        <li><strong>Structures</strong> - Organises into sections that lead to action</li>
+                        <li><strong>Generates</strong> - Outputs the HTML file</li>
+                    </ol>
+                    <p style="margin-top: 15px;"><strong>User provides their own API key</strong> (Gemini - free from Google)</p>
+                </div>
+                <div class="tab-panel" id="output-2">
+                    <h3>What User Gets</h3>
+                    <ul>
+                        <li><strong>Standalone HTML file</strong> - Works anywhere, no hosting needed</li>
+                        <li><strong>Organised sections</strong> - Tappable, expandable</li>
+                        <li><strong>Works offline</strong> - No API needed to USE it</li>
+                        <li><strong>Optional AI helper</strong> - If they add API key to output</li>
+                    </ul>
+                    <div class="key-point">
+                        <div class="label">Important</div>
+                        <p>The output works WITHOUT any API. Static HTML. AI helper is a bonus layer.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Section 3: Des & The MVP -->
+        <div class="itab-section">
+            <div class="itab-header" onclick="toggleSection(this)">
+                <div class="itab-title">
+                    <span class="itab-number">3</span>
+                    <span class="itab-name">Des & The MVP</span>
+                    <span class="itab-badge">Partner</span>
+                </div>
+                <button class="i-button">i</button>
+            </div>
+            <div class="itab-content">
+                <div class="tabs">
+                    <button class="tab active" onclick="showTab(this, 'des-3')">Des's Role</button>
+                    <button class="tab" onclick="showTab(this, 'proves-3')">MVP Proves</button>
+                    <button class="tab" onclick="showTab(this, 'not-3')">Not Doing</button>
+                </div>
+                <div class="tab-panel show" id="des-3">
+                    <h3>Des Is A Partner</h3>
+                    <ul>
+                        <li><strong>He's the domain expert</strong> - Knows consulting/training</li>
+                        <li><strong>Brings real content</strong> - His training materials</li>
+                        <li><strong>Has real clients</strong> - To test if it works</li>
+                        <li><strong>Gives real feedback</strong> - What's missing, what's annoying</li>
+                        <li><strong>Uses it free</strong> - Helping build MVP, not a customer yet</li>
+                    </ul>
+                    <div class="key-point">
+                        <div class="label">The Deal</div>
+                        <p>"You're helping me build an MVP to prove this works. When it makes money, you're looked after."</p>
+                    </div>
+                </div>
+                <div class="tab-panel" id="proves-3">
+                    <h3>What MVP Proves</h3>
+                    <p>One question:</p>
+                    <div class="key-point">
+                        <div class="label">The Question</div>
+                        <p>Can this tool take messy info and organise it so someone learns easier and acts?</p>
+                    </div>
+                    <p>If yes with Des → probably works for others too:</p>
+                    <ul>
+                        <li>Course creators</li>
+                        <li>YouTube learners</li>
+                        <li>Tradies doing certs</li>
+                        <li>Anyone with scattered info</li>
+                    </ul>
+                </div>
+                <div class="tab-panel" id="not-3">
+                    <h3>What We're NOT Doing</h3>
+                    <div class="not-list">
+                        <h4>❌ NOT</h4>
+                        <ul>
+                            <li>Becoming consultants</li>
+                            <li>Building "for consultants"</li>
+                            <li>Specialising in any vertical</li>
+                            <li>Chasing more consultants ourselves</li>
+                            <li>Pretending to know Des's world</li>
+                        </ul>
+                    </div>
+                    <p><strong>Des is the expert in his domain. We build the tool. He tests it in his world.</strong></p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Section 4: What to Build -->
+        <div class="itab-section">
+            <div class="itab-header" onclick="toggleSection(this)">
+                <div class="itab-title">
+                    <span class="itab-number">4</span>
+                    <span class="itab-name">What To Build</span>
+                    <span class="itab-badge">Action</span>
+                </div>
+                <button class="i-button">i</button>
+            </div>
+            <div class="itab-content">
+                <div class="tabs">
+                    <button class="tab active" onclick="showTab(this, 'have-4')">What We Have</button>
+                    <button class="tab" onclick="showTab(this, 'need-4')">What We Need</button>
+                    <button class="tab" onclick="showTab(this, 'order-4')">Build Order</button>
+                </div>
+                <div class="tab-panel show" id="have-4">
+                    <h3>What Already Exists</h3>
+                    <div class="status-item">
+                        <span class="status-icon status-done">✓</span>
+                        <span>itabs.ai domain + GoFundMe prototype (~1200 lines)</span>
+                    </div>
+                    <div class="status-item">
+                        <span class="status-icon status-done">✓</span>
+                        <span>iTabs HTML template (multiple versions)</span>
+                    </div>
+                    <div class="status-item">
+                        <span class="status-icon status-done">✓</span>
+                        <span>AI helper prototype (VerveX demo)</span>
+                    </div>
+                    <div class="status-item">
+                        <span class="status-icon status-done">✓</span>
+                        <span>Core mechanic works (paste → AI → output)</span>
+                    </div>
+                    <div class="status-item">
+                        <span class="status-icon status-done">✓</span>
+                        <span>BYOK model (user provides Gemini key)</span>
+                    </div>
+                </div>
+                <div class="tab-panel" id="need-4">
+                    <h3>What We Need</h3>
+                    <div class="status-item">
+                        <span class="status-icon status-next">1</span>
+                        <span><strong>AI conversation flow</strong> - Chat that extracts and asks questions</span>
+                    </div>
+                    <div class="status-item">
+                        <span class="status-icon status-next">2</span>
+                        <span><strong>General structure</strong> - Not GoFundMe specific, works for any content</span>
+                    </div>
+                    <div class="status-item">
+                        <span class="status-icon status-next">3</span>
+                        <span><strong>Form/editor</strong> - Shows what AI extracted, user can tweak</span>
+                    </div>
+                    <div class="status-item">
+                        <span class="status-icon status-next">4</span>
+                        <span><strong>Clean generator</strong> - Takes form → outputs HTML</span>
+                    </div>
+                    <div class="status-item">
+                        <span class="status-icon status-later">○</span>
+                        <span><strong>Future: Live AI companion</strong> - Always-on, applies knowledge in moment (NOT MVP)</span>
+                    </div>
+                </div>
+                <div class="tab-panel" id="order-4">
+                    <h3>Build Order</h3>
+                    <ol>
+                        <li><strong>AI conversation</strong> - The core. Messy in, structured out. This is the innovation.</li>
+                        <li><strong>Form/editor</strong> - Show what AI extracted, let user tweak</li>
+                        <li><strong>Generator</strong> - Output clean HTML iTabs</li>
+                        <li><strong>Landing page</strong> - Simple, explains value, gets people started</li>
+                    </ol>
+                    <div class="key-point">
+                        <div class="label">Decision</div>
+                        <p>Rebuild itabs.ai fresh? Or modify what exists? (TBD based on looking at code)</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Section 5: Future (Parked) -->
+        <div class="itab-section">
+            <div class="itab-header" onclick="toggleSection(this)">
+                <div class="itab-title">
+                    <span class="itab-number">5</span>
+                    <span class="itab-name">Future (Parked)</span>
+                    <span class="itab-badge">Later</span>
+                </div>
+                <button class="i-button">i</button>
+            </div>
+            <div class="itab-content">
+                <div class="tabs">
+                    <button class="tab active" onclick="showTab(this, 'vision-5')">The Vision</button>
+                    <button class="tab" onclick="showTab(this, 'business-5')">Business Stuff</button>
+                </div>
+                <div class="tab-panel show" id="vision-5">
+                    <h3>Live AI Companion (Not MVP)</h3>
+                    <p>The bigger vision - parked for later:</p>
+                    <ul>
+                        <li><strong>Always-on assistant</strong> - Knows all your content</li>
+                        <li><strong>Applies in the moment</strong> - "Help me write this email based on what I learned"</li>
+                        <li><strong>Context-aware</strong> - Knows what you're doing right now</li>
+                        <li><strong>Grows with you</strong> - New info added over time</li>
+                    </ul>
+                    <div class="key-point">
+                        <div class="label">Why Later</div>
+                        <p>Static proves the value first. Live AI needs the organised content as foundation. Build static, prove it works, then add live layer.</p>
+                    </div>
+                </div>
+                <div class="tab-panel" id="business-5">
+                    <h3>Business Stuff (Not Now)</h3>
+                    <p>Don't need to figure out yet:</p>
+                    <ul>
+                        <li>Business structure</li>
+                        <li>Affiliate percentages</li>
+                        <li>Pricing tiers</li>
+                        <li>Legal stuff</li>
+                    </ul>
+                    <p style="margin-top: 15px;"><strong>Des's deal:</strong> "You helped build it. When it makes money, you're looked after. Higher cut than random affiliate. We'll sort the number when there's money to sort."</p>
+                    <div class="key-point">
+                        <div class="label">Focus</div>
+                        <p>All that comes AFTER we prove someone actually uses the thing.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Section 6: Next Action -->
+        <div class="itab-section">
+            <div class="itab-header" onclick="toggleSection(this)">
+                <div class="itab-title">
+                    <span class="itab-number">6</span>
+                    <span class="itab-name">Next Action</span>
+                    <span class="itab-badge">Do</span>
+                </div>
+                <button class="i-button">i</button>
+            </div>
+            <div class="itab-content">
+                <div class="tabs">
+                    <button class="tab active" onclick="showTab(this, 'now-6')">Right Now</button>
+                    <button class="tab" onclick="showTab(this, 'des-6')">Message Des</button>
+                </div>
+                <div class="tab-panel show" id="now-6">
+                    <h3>The One Thing</h3>
+                    <div class="key-point">
+                        <div class="label">Next Step</div>
+                        <p>Get Des's content into an iTabs he can test with a real client.</p>
+                    </div>
+                    <p>Everything else waits until that happens.</p>
+                    <ol style="margin-top: 15px;">
+                        <li>Ask Des if he wants to help build the MVP</li>
+                        <li>He sends content</li>
+                        <li>We build iTabs</li>
+                        <li>He tests with client</li>
+                        <li>We learn if it works</li>
+                    </ol>
+                </div>
+                <div class="tab-panel" id="des-6">
+                    <h3>Message for Des</h3>
+                    <div style="background: var(--bg-dark); padding: 20px; border-radius: 8px; margin: 15px 0;">
+                        <p style="color: var(--text-primary); font-style: italic;">
+                            "Hey Des, I'm building an MVP to prove this iTabs system actually works. No business yet, just figuring it out.
+                            <br><br>
+                            Would you want to help me build it? Your training content, real clients to test on - that's what I need to know if this thing has legs.
+                            <br><br>
+                            Plus we'd see if we actually like working together.
+                            <br><br>
+                            No cost, no commitment. Just seeing what happens."
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>iTabs MVP Plan • Built by Jon with Claude • January 2026</p>
+            <p style="margin-top: 10px;">Open this when you get lost. Find what you need. Act.</p>
+        </footer>
+    </div>
+    
+    <script>
+        function toggleSection(header) {
+            const content = header.nextElementSibling;
+            const button = header.querySelector('.i-button');
+            content.classList.toggle('show');
+            button.classList.toggle('active');
+        }
+        
+        function showTab(tabButton, panelId) {
+            const container = tabButton.closest('.itab-content');
+            container.querySelectorAll('.tab').forEach(tab => tab.classList.remove('active'));
+            container.querySelectorAll('.tab-panel').forEach(panel => panel.classList.remove('show'));
+            tabButton.classList.add('active');
+            document.getElementById(panelId).classList.add('show');
+        }
+        
+        // Open first section on load
+        document.addEventListener('DOMContentLoaded', function() {
+            const firstHeader = document.querySelector('.itab-header');
+            if (firstHeader) toggleSection(firstHeader);
+        });
+    </script>
+</body>
+</html>
